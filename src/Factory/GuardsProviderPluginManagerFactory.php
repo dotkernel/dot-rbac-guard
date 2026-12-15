@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Dot\Rbac\Guard\Factory;
 
+use Dot\Rbac\Guard\ConfigProvider;
 use Dot\Rbac\Guard\Provider\GuardsProviderPluginManager;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
@@ -19,7 +20,8 @@ class GuardsProviderPluginManagerFactory
      */
     public function __invoke(ContainerInterface $container): GuardsProviderPluginManager
     {
-        $config = $container->get('config')['dot_authorization']['guards_provider_manager'] ?? [];
+        $config = $container->get('config')[ConfigProvider::CONFIG_KEY]
+            [ConfigProvider::CONFIG_GUARDS_PROVIDER_MANAGER] ?? [];
 
         return new GuardsProviderPluginManager($container, is_array($config) ? $config : []);
     }

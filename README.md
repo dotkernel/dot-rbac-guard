@@ -46,6 +46,8 @@ The guards use the authorization service of `dotkernel/dot-rbac`.
 Composer installs that package too.
 Configure `dot-rbac` before you use the guards.
 
+Version 5 requires `dotkernel/dot-rbac` 5.x, `dotkernel/dot-authentication` 3.x, `dotkernel/dot-authorization` 4.x, `dotkernel/dot-event` 5.x, `mezzio/mezzio-router` 4.x and `mezzio/mezzio-template` 3.x.
+
 ## Usage
 
 1. Add `Dot\Rbac\Guard\ConfigProvider` to your application configuration.

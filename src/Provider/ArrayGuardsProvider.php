@@ -13,6 +13,9 @@ use function usort;
 
 class ArrayGuardsProvider extends AbstractGuardsProvider
 {
+    /** Guards provider option: the configuration of the guards. */
+    public const string OPTION_GUARDS = 'guards';
+
     /** @var array<array-key, mixed> */
     protected array $guardsConfig = [];
 
@@ -27,8 +30,8 @@ class ArrayGuardsProvider extends AbstractGuardsProvider
         $options = $options ?? [];
         parent::__construct($options);
 
-        if (isset($options['guards']) && is_array($options['guards'])) {
-            $this->setGuardsConfig($options['guards']);
+        if (isset($options[self::OPTION_GUARDS]) && is_array($options[self::OPTION_GUARDS])) {
+            $this->setGuardsConfig($options[self::OPTION_GUARDS]);
         }
     }
 

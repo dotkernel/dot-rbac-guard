@@ -28,8 +28,9 @@ class ControllerGuard extends AbstractGuard
         $options = $options ?? [];
         parent::__construct($options);
 
-        if (isset($options['role_service']) && $options['role_service'] instanceof RoleServiceInterface) {
-            $this->setRoleService($options['role_service']);
+        $roleService = $options[self::OPTION_ROLE_SERVICE] ?? null;
+        if ($roleService instanceof RoleServiceInterface) {
+            $this->setRoleService($roleService);
         }
 
         if (! isset($this->roleService)) {

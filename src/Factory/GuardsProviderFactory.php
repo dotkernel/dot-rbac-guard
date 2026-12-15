@@ -6,6 +6,7 @@ namespace Dot\Rbac\Guard\Factory;
 
 use Dot\Rbac\Guard\Guard\Factory;
 use Dot\Rbac\Guard\Guard\GuardPluginManager;
+use Dot\Rbac\Guard\Provider\AbstractGuardsProvider;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
@@ -21,11 +22,12 @@ class GuardsProviderFactory
      */
     public function __invoke(ContainerInterface $container, string $requestedName, ?array $options = null): mixed
     {
-        $options                  = $options ?? [];
-        $options['guard_factory'] = isset($options['guard_factory'])
-        && is_string($options['guard_factory'])
-        && $container->has($options['guard_factory'])
-            ? $container->get($options['guard_factory'])
+        $options      = $options ?? [];
+        $guardFactory = $options[AbstractGuardsProvider::OPTION_GUARD_FACTORY] ?? null;
+
+        $options[AbstractGuardsProvider::OPTION_GUARD_FACTORY] = is_string($guardFactory)
+        && $container->has($guardFactory)
+            ? $container->get($guardFactory)
             : new Factory($container, $container->get(GuardPluginManager::class));
 
         return new $requestedName($options);

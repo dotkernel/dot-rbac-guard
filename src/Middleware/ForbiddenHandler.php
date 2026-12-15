@@ -91,15 +91,15 @@ class ForbiddenHandler implements MiddlewareInterface, AuthorizationEventListene
         ServerRequestInterface $request
     ): ResponseInterface {
         $event = $this->dispatchEvent(AuthorizationEvent::EVENT_FORBIDDEN, [
-            'request'              => $request,
-            'authorizationService' => $this->authorizationService,
-            'error'                => $error,
+            AuthorizationEvent::PARAM_REQUEST               => $request,
+            AuthorizationEvent::PARAM_AUTHORIZATION_SERVICE => $this->authorizationService,
+            AuthorizationEvent::PARAM_ERROR                 => $error,
         ]);
         if ($event instanceof ResponseInterface) {
             return $event;
         }
 
-        $request = $event->getParam('request');
+        $request = $event->getParam(AuthorizationEvent::PARAM_REQUEST);
         if (! $request instanceof ServerRequestInterface) {
             throw new RuntimeException(
                 'The "request" parameter of the authorization event must be an instance of '

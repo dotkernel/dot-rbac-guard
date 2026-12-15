@@ -56,8 +56,8 @@ class RbacGuardMiddleware implements MiddlewareInterface, AuthorizationEventList
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $event = $this->dispatchEvent(AuthorizationEvent::EVENT_BEFORE_AUTHORIZATION, [
-            'request'              => $request,
-            'authorizationService' => $this->authorizationService,
+            AuthorizationEvent::PARAM_REQUEST               => $request,
+            AuthorizationEvent::PARAM_AUTHORIZATION_SERVICE => $this->authorizationService,
         ]);
         if ($event instanceof ResponseInterface) {
             return $event;
@@ -80,9 +80,9 @@ class RbacGuardMiddleware implements MiddlewareInterface, AuthorizationEventList
                     break;
                 }
             }
-            $event->setParam('authorized', $isGranted);
+            $event->setParam(AuthorizationEvent::PARAM_AUTHORIZED, $isGranted);
         } else {
-            $event->setParam('authorized', true);
+            $event->setParam(AuthorizationEvent::PARAM_AUTHORIZED, true);
         }
 
         $event = $this->dispatchEvent(AuthorizationEvent::EVENT_AFTER_AUTHORIZATION, $event->getParams());
@@ -91,7 +91,7 @@ class RbacGuardMiddleware implements MiddlewareInterface, AuthorizationEventList
         }
 
         $request = $this->getRequestParam($event);
-        if (! $event->getParam('authorized', true)) {
+        if (! $event->getParam(AuthorizationEvent::PARAM_AUTHORIZED, true)) {
             // a guest gets a 401, so that the unauthorized exception handlers can process it
             // an identity gets a 403, which goes to the error handler that you register
             if ($this->authentication !== null && ! $this->authentication->hasIdentity()) {
@@ -116,7 +116,7 @@ class RbacGuardMiddleware implements MiddlewareInterface, AuthorizationEventList
      */
     private function getRequestParam(AuthorizationEvent $event): ServerRequestInterface
     {
-        $request = $event->getParam('request');
+        $request = $event->getParam(AuthorizationEvent::PARAM_REQUEST);
         if (! $request instanceof ServerRequestInterface) {
             throw new RuntimeException(
                 'The "request" parameter of the authorization event must be an instance of '

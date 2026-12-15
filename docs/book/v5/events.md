@@ -8,6 +8,15 @@ The middleware of the package triggers these events:
 | `event.afterAuthorization` | `AuthorizationEvent::EVENT_AFTER_AUTHORIZATION` | `RbacGuardMiddleware`, after the guards | `request`, `authorizationService`, `authorized` |
 | `event.authorization.forbidden` | `AuthorizationEvent::EVENT_FORBIDDEN` | `ForbiddenHandler`, for a 403 error | `request`, `authorizationService`, `error` |
 
+Use these constants to read the parameters:
+
+| Parameter | Constant | Value |
+| --- | --- | --- |
+| `request` | `AuthorizationEvent::PARAM_REQUEST` | The `ServerRequestInterface` of the request |
+| `authorizationService` | `AuthorizationEvent::PARAM_AUTHORIZATION_SERVICE` | The authorization service of `dot-rbac` |
+| `authorized` | `AuthorizationEvent::PARAM_AUTHORIZED` | `true` if the guards grant access |
+| `error` | `AuthorizationEvent::PARAM_ERROR` | The error that caused the 403 response |
+
 A listener can:
 
 - Return a `Psr\Http\Message\ResponseInterface`. The middleware stops and returns this response. For example, return a redirect to the login page.
@@ -32,7 +41,7 @@ class AuditListener extends AbstractAuthorizationEventListener
 {
     public function onAfterAuthorization(AuthorizationEvent $e): void
     {
-        if ($e->getParam('authorized') !== true) {
+        if ($e->getParam(AuthorizationEvent::PARAM_AUTHORIZED) !== true) {
             // write the denied request to your log
         }
     }
@@ -49,7 +58,9 @@ use Laminas\Diactoros\Response\RedirectResponse;
 $middleware->getEventManager()->attach(
     AuthorizationEvent::EVENT_AFTER_AUTHORIZATION,
     static function (AuthorizationEvent $event): ?RedirectResponse {
-        return $event->getParam('authorized') === true ? null : new RedirectResponse('/login');
+        return $event->getParam(AuthorizationEvent::PARAM_AUTHORIZED) === true
+            ? null
+            : new RedirectResponse('/login');
     }
 );
 ```

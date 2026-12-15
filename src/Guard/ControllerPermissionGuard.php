@@ -27,10 +27,10 @@ class ControllerPermissionGuard extends AbstractGuard
         parent::__construct($options);
 
         if (
-            isset($options['authorization_service'])
-            && $options['authorization_service'] instanceof AuthorizationInterface
+            isset($options[self::OPTION_AUTHORIZATION_SERVICE])
+            && $options[self::OPTION_AUTHORIZATION_SERVICE] instanceof AuthorizationInterface
         ) {
-            $this->setAuthorizationService($options['authorization_service']);
+            $this->setAuthorizationService($options[self::OPTION_AUTHORIZATION_SERVICE]);
         }
 
         if (! isset($this->authorizationService)) {

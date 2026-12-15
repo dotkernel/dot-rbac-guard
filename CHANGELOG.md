@@ -15,7 +15,7 @@ All notable changes to this package are documented in this file.
 * In a placeholder rule, all characters other than `*` must match exactly.
 * An invalid guard rule throws `InvalidArgumentException`.
 * `ForbiddenHandler` does not accept an empty template name.
-* Allows `mezzio/mezzio-router` 4.x and `mezzio/mezzio-template` 3.x.
+* Requires `dotkernel/dot-authentication` 3.x, `dotkernel/dot-rbac` 5.x, `mezzio/mezzio-router` 4.x and `mezzio/mezzio-template` 3.x.
 * PHPStan level 8 and PHPUnit 12. PHPUnit fails on notices, warnings, deprecations and risky tests.
 * The tests use fixture classes instead of mocks.
 * GitHub Actions: `actions/checkout@v7`, `actions/cache@v6` and `codecov/codecov-action@v7`.
@@ -24,7 +24,8 @@ All notable changes to this package are documented in this file.
 
 * `PluginNotFoundException` and `InvalidPluginException`, which implement the PSR-11 exception interfaces.
 * `setFactory()` and `setAlias()` on the plugin managers.
-* Direct requirements for the packages that the code uses: `dotkernel/dot-authorization`, `dotkernel/dot-event`, `laminas/laminas-eventmanager`, `psr/container` and `psr/http-server-handler`.
+* Direct requirements for the packages that the code uses: `dotkernel/dot-authorization` 4.x, `dotkernel/dot-event` 5.x, `laminas/laminas-eventmanager`, `psr/container` and `psr/http-server-handler`.
+* Constants for the configuration keys (`ConfigProvider::CONFIG_*`), the guard options (`AbstractGuard::OPTION_*`), the guards provider options (`AbstractGuardsProvider::OPTION_GUARD_FACTORY` and `ArrayGuardsProvider::OPTION_GUARDS`) and the event parameters (`AuthorizationEvent::PARAM_*`).
 * Version 5 documentation, with an events page and an upgrade guide.
 
 ### Deprecated
@@ -35,6 +36,7 @@ All notable changes to this package are documented in this file.
 
 * Support for PHP 8.2.
 * The requirements `laminas/laminas-servicemanager` and `dotkernel/dot-controller`.
+* Support for `dotkernel/dot-authentication` 2.x, `dotkernel/dot-rbac` 4.x, `mezzio/mezzio-router` 3.x and `mezzio/mezzio-template` 2.x.
 * Support for plugin manager configuration keys other than `factories` and `aliases`.
 
 ### Fixed

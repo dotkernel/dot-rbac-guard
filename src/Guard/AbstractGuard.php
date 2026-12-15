@@ -25,6 +25,15 @@ abstract class AbstractGuard implements GuardInterface
 
     public const PRIORITY = 1;
 
+    /** Guard option: the rules of the guard. */
+    public const string OPTION_RULES = 'rules';
+    /** Guard option: the protection policy of the guard. */
+    public const string OPTION_PROTECTION_POLICY = 'protection_policy';
+    /** Guard option: the role service of a role guard. */
+    public const string OPTION_ROLE_SERVICE = 'role_service';
+    /** Guard option: the authorization service of a permission guard. */
+    public const string OPTION_AUTHORIZATION_SERVICE = 'authorization_service';
+
     /** @var array<string, array<array-key, mixed>> */
     protected array $rules = [];
 
@@ -33,15 +42,15 @@ abstract class AbstractGuard implements GuardInterface
      */
     public function __construct(array $options = [])
     {
-        if (isset($options['rules']) && is_array($options['rules'])) {
-            $this->setRules($options['rules']);
+        if (isset($options[self::OPTION_RULES]) && is_array($options[self::OPTION_RULES])) {
+            $this->setRules($options[self::OPTION_RULES]);
         }
 
         if (
-            isset($options['protection_policy'])
-            && in_array($options['protection_policy'], [self::POLICY_ALLOW, self::POLICY_DENY], true)
+            isset($options[self::OPTION_PROTECTION_POLICY])
+            && in_array($options[self::OPTION_PROTECTION_POLICY], [self::POLICY_ALLOW, self::POLICY_DENY], true)
         ) {
-            $this->setProtectionPolicy($options['protection_policy']);
+            $this->setProtectionPolicy($options[self::OPTION_PROTECTION_POLICY]);
         }
     }
 

@@ -10,6 +10,8 @@ For each change, it gives the symptom and the fix.
 | Change | Symptom | Fix |
 | --- | --- | --- |
 | PHP 8.2 support stops | Composer cannot install version 5 | Use PHP 8.3, 8.4, 8.5 or 8.6 |
+| The package requires `dotkernel/dot-rbac` 5.x, `dotkernel/dot-authentication` 3.x, `dotkernel/dot-authorization` 4.x and `dotkernel/dot-event` 5.x | Composer cannot install version 5 if your application requires an older major version of one of these packages | Change the requirements of your application. Then read the upgrade page in the documentation of each package |
+| The package requires `mezzio/mezzio-router` 4.x and `mezzio/mezzio-template` 3.x | Composer cannot install version 5 if your application requires `mezzio-router` 3.x or `mezzio-template` 2.x | Upgrade these Mezzio packages in your application. Read their release notes for the changes that can break your code |
 | The package does not require `laminas/laminas-servicemanager` | `Class "Laminas\ServiceManager\..." not found` in your code | Add `laminas/laminas-servicemanager` to the `composer.json` of your application |
 | The package does not require `dotkernel/dot-controller` | `Class "Dot\Controller\..." not found` in your code | Add `dotkernel/dot-controller` to the `composer.json` of your application if your code uses it |
 
@@ -45,7 +47,24 @@ After:
 ],
 ```
 
-Use a factory class if your configuration is cached, because a cached configuration cannot hold a closure.
+A cached configuration cannot hold a closure.
+If your configuration is cached, use a factory class.
+For a guard that needs only its options, use the `InvokableFactory` of `dot-rbac`.
+Register the guard with its class name, and add an alias for the short name:
+
+```php
+'guard_manager' => [
+    'factories' => [
+        IpGuard::class => \Dot\Rbac\Plugin\InvokableFactory::class,
+    ],
+    'aliases'   => [
+        'Ip' => IpGuard::class,
+    ],
+],
+```
+
+The `InvokableFactory` creates the class with the name that it receives.
+Thus, the key in `factories` must be the class name, not the alias.
 
 #### Catch a missing guard
 

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="description" content="The rbac authorization guards service authorizes users for accessing certain parts of an application based on various criteria">
+        
+        
+
+        
+        
+            
+        
+        <meta name="docsearch:version" content="5.0.0,latest">
+        <meta name="docsearch:language" content="en">
+        <meta name="docsearch:component" content="dot-rbac-guard">
+
+        <meta property="og:title"        content="Dotkernel Documentation"/>
+        <meta property="og:description"  content="Official Dotkernel documentation covering APIs, Admin, Queue, developer tools, packages, and modern PHP application development"/>
+        <meta property="og:image"        content="https://docs.dotkernel.org/img/open-graph/twitter-card-docs.png"/>
+        <meta property="og:type"         content="website"/>
+        <meta property="og:site_name"    content="Dotkernel Documentation"/>
+        <meta property="og:url"          content="https://docs.dotkernel.org/"/>
+        <meta property="og:locale"       content="en_US"/>
+        <meta name="twitter:card"        content="summary_large_image"/>
+        <meta name="twitter:site"        content="@dotkernel"/>
+        <meta name="twitter:title"       content="Dotkernel Documentation"/>
+        <meta name="twitter:description" content="Official Dotkernel documentation covering APIs, Admin, Queue, developer tools, packages, and modern PHP application development"/>
+        <meta name="twitter:image"       content="https://docs.dotkernel.org/img/open-graph/twitter-card-docs.png"/>
+
+        
+        <link rel="canonical" href="https://docs.dotkernel.org/dot-rbac-guard/v5/configuration/">
+        
+        <link rel="shortcut icon" href="https://docs.dotkernel.org/img/dk_docs_favicon_white.svg">
+
+        <title>Configuration - dot-rbac-guard - Dotkernel Documentation</title>
+
+        <link rel="stylesheet" href="https://docs.dotkernel.org/css/bootstrap.css">
+        <link rel="stylesheet" href="https://docs.dotkernel.org/css/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="https://docs.dotkernel.org/css/docs.css">
+        <script src="https://docs.dotkernel.org/js/bootstrap.js" defer></script>
+        <script src="https://docs.dotkernel.org/js/docs.js" defer></script>
+        <script src="https://docs.dotkernel.org/js/scripts.js" defer></script>
+    </head>
+    <body data-bs-spy="scroll" data-bs-target=".toc" data-bs-offset="100">
+
+        
+        <nav class="navbar navbar-expand-lg dk-docs-nav py-2" data-bs-theme="dark">
+    <div class="container-fluid dk-docs-nav__inner">
+        <a class="navbar-brand dk-docs-nav__brand" href="https://docs.dotkernel.org/">
+            <img alt="Dotkernel" class="d-inline-block align-text-top" height="28"
+                 src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" width="152"/>
+        </a>
+
+        <ul class="dk-docs-nav__projects list-unstyled d-none d-lg-flex align-items-center mb-0">
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/api-documentation/">API</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/admin-documentation/">Admin</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/frontend-documentation/">Frontend</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/light-documentation/">Light</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/queue-documentation/">Queue</a>
+            </li>
+            
+            <li class="dk-docs-nav__projects-item--active">
+                <a href="https://docs.dotkernel.org/packages/">Packages</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/development/">Development</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/headless-documentation/">Headless Platform</a>
+            </li>
+            
+            <li class="">
+                <a href="https://docs.dotkernel.org/dotboost/">Dotboost</a>
+            </li>
+            
+        </ul>
+
+        <div class="flex-grow-1"></div>
+
+        <a href="#" class="dk-docs-nav__search d-none d-md-flex align-items-center" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal" title="Open search">
+            <i class="bi bi-search"></i>
+            <span>Search docs</span>
+            <span class="dk-docs-nav__search-key">/</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse flex-grow-0" id="navbarText">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 dk-docs-nav__projects dk-docs-nav__projects--collapsed d-lg-none">
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/api-documentation/">API</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/admin-documentation/">Admin</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/frontend-documentation/">Frontend</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/light-documentation/">Light</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/queue-documentation/">Queue</a>
+                </li>
+                
+                <li class="dk-docs-nav__projects-item--active">
+                    <a href="https://docs.dotkernel.org/packages/">Packages</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/development/">Development</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/headless-documentation/">Headless Platform</a>
+                </li>
+                
+                <li class="">
+                    <a href="https://docs.dotkernel.org/dotboost/">Dotboost</a>
+                </li>
+                
+            </ul>
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link fw-bold text-white" href="https://github.com/dotkernel/dot-rbac-guard" title="Go to dot-rbac-guard repository" target="_blank">
+                        <i class="bi bi-github"></i>
+                        GitHub
+                    </a>
+                </li>
+                <li class="nav-item">
+                    
+    
+    <div class="version-selector">
+        <div class="btn-group">
+            <button type="button" class="btn dropdown-toggle bg-light" data-bs-toggle="dropdown" data-bs-display="static" aria-haspopup="true" aria-expanded="false" id="version-selector-dropdown">
+                
+                    v5
+                
+            </button>
+            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="version-selector-dropdown">
+                
+                
+                <a href="../overview/" class="dropdown-item active">
+                    
+                        v5 (latest)
+                    
+                </a>
+                
+                
+                
+                <a href="../../v4/overview/" class="dropdown-item">
+                    
+                        v4
+                    
+                </a>
+                
+                
+                
+                <a href="../../v3/overview/" class="dropdown-item">
+                    
+                        v3
+                    
+                </a>
+                
+                
+            </div>
+        </div>
+    </div>
+    
+
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+        
+        <div class="container-fluid docs-shell">
+            <div class="row gx-0">
+                <div class="col-lg-3 col-xl-2 right_sidebar">
+                    
+                    
+    <div class="subnavigation hidden-print">
+<!--        <h4 class="subnavigation__title">-->
+<!--            <a href="../..">dot-rbac-guard</a>-->
+<!--        </h4>-->
+
+        <h5 class="subnavigation__title">Table of Contents</h5>
+
+        <ul class="subnavigation__list">
+            
+
+                
+                
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../overview/" class="subnavigation__link">Overview</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../installation/" class="subnavigation__link">Installation</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item subnavigation__list-item--active">
+    <a href="./" class="subnavigation__link">Configuration</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../updating-pipeline/" class="subnavigation__link">Updating the Pipeline</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../events/" class="subnavigation__link">Events</a>
+</li>
+
+                    
+                        
+<li class="subnavigation__list-item ">
+    <a href="../upgrading/" class="subnavigation__link">Upgrading</a>
+</li>
+
+                    
+                
+            
+
+                
+                
+
+                    
+                    
+                
+            
+
+                
+                
+
+                    
+                    
+                
+            
+        </ul>
+    </div>
+
+                    
+                </div>
+                <div class="col-lg-9 col-xl-8 main_docs">
+                    
+                    <nav aria-label="breadcrumb" class="nav_breadcrumb">
+    <ol class="breadcrumb">
+        
+            <li class="breadcrumb-item"><a href="https://docs.dotkernel.org/">Overview</a></li>
+            
+
+            
+                <li class="breadcrumb-item"><a href="../..">dot-rbac-guard</a></li>
+
+                
+                    
+                        
+                        
+                    
+                
+
+                <li class="breadcrumb-item active" aria-current="page">Configuration</li>
+            
+        
+    </ol>
+</nav>
+
+                    
+                    
+
+
+
+
+    
+    
+
+    
+    
+        
+        
+            
+        
+        
+        <div class="md-actions-bar">
+            <div class="md-actions">
+                <button type="button" class="md-actions-toggle" aria-haspopup="true" aria-expanded="false"
+                        onclick="toggleMdActionsMenu(this)">
+                    <span class="md-actions-toggle-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h9l7 7v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M13 4v6h6"/></svg>
+                        <span>Copy Page</span>
+                    </span>
+                    <span class="md-actions-toggle-chev">
+                        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </span>
+                </button>
+                <div class="md-actions-menu" role="menu">
+                    <button type="button" class="md-actions-item" role="menuitem" data-copy-url="../configuration.md"
+                            onclick="copyMarkdownPage(this)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                        <span class="label">Copy Page (as Markdown)</span>
+                    </button>
+                    <a href="../configuration.md" target="_blank" rel="alternate noopener noreferrer" type="text/markdown"
+                       class="md-actions-item" role="menuitem" title="View the Markdown source of this page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h9l7 7v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M13 4v6h6"/><path d="M8 15h8M8 11h4"/></svg>
+                        <span class="label">View as Markdown</span>
+                    </a>
+                    <a href="https://claude.ai/new?q=Read%20from%20https%3A//docs.dotkernel.org/dot-rbac-guard/v5/configuration.md%20so%20I%20can%20ask%20questions%20about%20it." target="_blank" rel="noopener noreferrer"
+                       class="md-actions-item" role="menuitem" title="Open this page in Claude">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg>
+                        <span class="label">Open in Claude</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    
+
+    <h1 id="configuration">Configuration</h1>
+<p>The configuration of the package is in the <code>dot_authorization</code> key.
+The <code>ConfigProvider</code> of the package gives the default values.
+Create the file <code>config/autoload/authorization-guards.global.php</code> to change them.</p>
+<h2 id="authorization-guardsglobalphp">authorization-guards.global.php</h2>
+<pre class="highlight"><code class="language-php">&lt;?php
+
+declare(strict_types=1);
+
+use Dot\Rbac\Guard\Guard\GuardInterface;
+use Dot\Rbac\Guard\Options\MessagesOptions;
+
+return [
+    'dot_authorization' =&gt; [
+        // what a guard does when no rule matches the route: POLICY_ALLOW (default) or POLICY_DENY
+        'protection_policy' =&gt; GuardInterface::POLICY_ALLOW,
+
+        // listeners for the authorization events, see the "Events" page
+        'event_listeners' =&gt; [
+            [
+                'type'     =&gt; 'class or service name of the listener',
+                'priority' =&gt; 1,
+            ],
+        ],
+
+        // add your own guards here, see "Custom guards and guards providers"
+        'guard_manager' =&gt; [],
+
+        // add your own guards providers here
+        'guards_provider_manager' =&gt; [],
+
+        // the guards provider and its configuration
+        // the guards provider builds the list of guards
+        'guards_provider' =&gt; [
+            'type'    =&gt; 'ArrayGuards',
+            'options' =&gt; [
+                'guards' =&gt; [
+                    [
+                        'type'    =&gt; 'Route',
+                        'options' =&gt; [
+                            'rules' =&gt; [
+                                'premium' =&gt; ['admin'],
+                                'login'   =&gt; ['guest'],
+                                'logout'  =&gt; ['admin', 'user', 'viewer'],
+                                'account' =&gt; ['admin', 'user'],
+                                'home'    =&gt; ['*'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'type'    =&gt; 'RoutePermission',
+                        'options' =&gt; [
+                            'rules' =&gt; [
+                                'premium' =&gt; ['premium'],
+                                'account' =&gt; ['my-account'],
+                                'logout'  =&gt; ['only-logged'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'type'    =&gt; 'Controller',
+                        'options' =&gt; [
+                            'rules' =&gt; [
+                                [
+                                    'route'   =&gt; 'controller route name',
+                                    // the actions of the rule, or an empty array for all actions
+                                    'actions' =&gt; [],
+                                    // the roles that get access
+                                    'roles'   =&gt; ['admin'],
+                                ],
+                            ],
+                        ],
+                    ],
+                    [
+                        'type'    =&gt; 'ControllerPermission',
+                        'options' =&gt; [
+                            'rules' =&gt; [
+                                [
+                                    'route'       =&gt; 'controller route name',
+                                    'actions'     =&gt; [],
+                                    // by default, the user needs all the permissions (AND)
+                                    'permissions' =&gt; ['authenticated'],
+                                ],
+                                [
+                                    'route'       =&gt; 'other controller route name',
+                                    'actions'     =&gt; [],
+                                    // this format is available in the two permission guards
+                                    'permissions' =&gt; [
+                                        'permissions' =&gt; ['authenticated', 'premium'],
+                                        'condition'   =&gt; GuardInterface::CONDITION_OR,
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+
+        // change the default messages
+        'messages_options' =&gt; [
+            'messages' =&gt; [
+                MessagesOptions::UNAUTHORIZED =&gt; 'You must sign in first to access the requested content',
+                MessagesOptions::FORBIDDEN    =&gt; 'You do not have enough permissions to access the requested content',
+            ],
+        ],
+    ],
+];</code></pre>
+<h2 id="the-guards">The guards</h2>
+<div class="table-responsive"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Priority</th>
+<th>Rule</th>
+<th>Access is granted when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Route</code></td>
+<td>100</td>
+<td>Route name and roles</td>
+<td>The user has one of the roles</td>
+</tr>
+<tr>
+<td><code>RoutePermission</code></td>
+<td>70</td>
+<td>Route name and permissions</td>
+<td>The user has the permissions (AND or OR)</td>
+</tr>
+<tr>
+<td><code>Controller</code></td>
+<td>40</td>
+<td>Route name, actions and roles</td>
+<td>The user has one of the roles</td>
+</tr>
+<tr>
+<td><code>ControllerPermission</code></td>
+<td>10</td>
+<td>Route name, actions and permissions</td>
+<td>The user has the permissions (AND or OR)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The role or permission <code>*</code> gives access to all users.</li>
+<li>The route names are not case-sensitive.</li>
+<li>The controller guards get the action from the <code>action</code> route parameter. If there is no <code>action</code> parameter, the action is <code>index</code>. An action such as <code>change-password</code> matches the rule action <code>change-password</code> and <code>changePassword</code>.</li>
+<li>A permission rule with no permissions applies the protection policy.</li>
+<li>A role rule with no roles denies access.</li>
+</ul>
+<blockquote>
+<p>Always give roles or permissions to a rule. This is very important when you use <code>GuardInterface::POLICY_DENY</code>.</p>
+</blockquote>
+<h2 id="how-the-middleware-uses-the-guards">How the middleware uses the guards</h2>
+<p><code>RbacGuardMiddleware</code> calls the guards in the order of their priority, highest first.
+It stops at the first guard whose result is different from the protection policy, and uses that result.</p>
+<div class="table-responsive"><table>
+<thead>
+<tr>
+<th>Protection policy</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POLICY_ALLOW</code></td>
+<td>Access is denied if one guard denies it</td>
+</tr>
+<tr>
+<td><code>POLICY_DENY</code></td>
+<td>Access is granted if one guard grants it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thus, with <code>POLICY_DENY</code>, one guard that grants access is sufficient, even if a different guard denies access.</p>
+<p>If the request has no <code>RouteResult</code>, the middleware grants access.
+If the request has a <code>RouteResult</code> but no route matched (for example, a 404), each guard applies the protection policy.</p>
+<h2 id="route-name-placeholders">Route name placeholders</h2>
+<p>A rule can use <code>*</code> as a placeholder in the route name.
+This is available in all the guards.</p>
+<ul>
+<li><code>*</code> matches one or more letters, digits, <code>_</code> or <code>-</code>.</li>
+<li><code>*</code> does not match <code>.</code>, <code>/</code>, <code>:</code> or other characters. For example, <code>admin.*</code> matches <code>admin.list</code>, but not <code>admin.user.list</code>.</li>
+<li>All other characters in the rule must be the same in the route name. For example, <code>.</code> is a dot, not "any character".</li>
+</ul>
+<p>The guard uses the first rule that matches, in the order of writing.
+Put the specific rules before the rules with placeholders.</p>
+<pre class="highlight"><code class="language-php">[
+    'type'    =&gt; 'Route',
+    'options' =&gt; [
+        'rules' =&gt; [
+            'account-create-form' =&gt; ['admin'],
+            'account-update-form' =&gt; ['admin'],
+            'account-delete-form' =&gt; ['admin'],
+        ],
+    ],
+],
+[
+    'type'    =&gt; 'Controller',
+    'options' =&gt; [
+        'rules' =&gt; [
+            ['route' =&gt; 'admin-create', 'actions' =&gt; [], 'roles' =&gt; ['admin']],
+            ['route' =&gt; 'admin-edit', 'actions' =&gt; [], 'roles' =&gt; ['admin']],
+            ['route' =&gt; 'admin-view', 'actions' =&gt; [], 'roles' =&gt; ['admin']],
+        ],
+    ],
+],</code></pre>
+<p>You can write the same rules as:</p>
+<pre class="highlight"><code class="language-php">[
+    'type'    =&gt; 'Route',
+    'options' =&gt; [
+        'rules' =&gt; [
+            'account-*-form' =&gt; ['admin'],
+        ],
+    ],
+],
+[
+    'type'    =&gt; 'Controller',
+    'options' =&gt; [
+        'rules' =&gt; [
+            ['route' =&gt; 'admin-*', 'actions' =&gt; [], 'roles' =&gt; ['admin']],
+        ],
+    ],
+],</code></pre>
+<h2 id="custom-guards-and-guards-providers">Custom guards and guards providers</h2>
+<p><code>guard_manager</code> and <code>guards_provider_manager</code> accept two keys:</p>
+<ul>
+<li><code>factories</code>: a map of a name to a factory. A factory is a callable or the name of an invokable class. It gets the container, the name and the <code>options</code> of the guard config.</li>
+<li><code>aliases</code>: a map of an alias to a name.</li>
+</ul>
+<p>A guard must implement <code>Dot\Rbac\Guard\Guard\GuardInterface</code>.
+A guards provider must implement <code>Dot\Rbac\Guard\Provider\GuardsProviderInterface</code>.</p>
+<pre class="highlight"><code class="language-php">'guard_manager' =&gt; [
+    'factories' =&gt; [
+        IpGuard::class =&gt; IpGuardFactory::class,
+    ],
+    'aliases'   =&gt; [
+        'Ip' =&gt; IpGuard::class,
+    ],
+],</code></pre>
+<p>Then use <code>'type' =&gt; 'Ip'</code> in the <code>guards</code> list.</p>
+<p>Use a factory class, not a closure, if you cache your configuration.
+The plugin managers do not support other keys, such as <code>invokables</code> or <code>delegators</code>.</p>
+
+
+
+
+    <nav>
+    <ul class="list-unstyled page-nav row w-100 mt-5 mb-3 pt-5 pb-3">
+        
+        <li class="col text-nowrap text-md-start">
+            
+                <a rel="prev" class="page-nav__link page-nav__link--prev" href="../installation/">
+                    <i class="bi bi-chevron-left"></i>
+                    Installation
+                </a>
+            
+        </li>
+
+        
+        <li class="col text-nowrap text-md-end pe-0">
+            
+                <a rel="next" class="page-nav__link page-nav__link--next" href="../updating-pipeline/">
+                    Updating the Pipeline
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            
+        </li>
+    </ul>
+</nav>
+
+
+
+                    
+                </div>
+
+                
+                
+                <div class="col-xl-2 d-none d-xl-block page_toc">
+                    
+    
+
+    
+    
+        <div class="toc">
+            <h6 class="toc__headline">On this page</h6>
+            <ul class="toc__list">
+            
+                <li class="toc__entry">
+                    <a href="#authorization-guardsglobalphp" class="toc__link nav-link">authorization-guards.global.php</a>
+                </li>
+            
+                <li class="toc__entry">
+                    <a href="#the-guards" class="toc__link nav-link">The guards</a>
+                </li>
+            
+                <li class="toc__entry">
+                    <a href="#how-the-middleware-uses-the-guards" class="toc__link nav-link">How the middleware uses the guards</a>
+                </li>
+            
+                <li class="toc__entry">
+                    <a href="#route-name-placeholders" class="toc__link nav-link">Route name placeholders</a>
+                </li>
+            
+                <li class="toc__entry">
+                    <a href="#custom-guards-and-guards-providers" class="toc__link nav-link">Custom guards and guards providers</a>
+                </li>
+            
+            </ul>
+        </div>
+    
+
+                </div>
+                
+            </div>
+        </div>
+
+        
+        <footer class="dk-home-footer">
+    <div class="dk-home-footer__grid">
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">Products</div>
+            <a href="https://docs.dotkernel.org/api-documentation/">API</a>
+            <a href="https://docs.dotkernel.org/admin-documentation/">Admin</a>
+            <a href="https://docs.dotkernel.org/queue-documentation/">Queue</a>
+            <a href="https://docs.dotkernel.org/light-documentation/">Light</a>
+        </div>
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">Resources</div>
+            <a href="https://docs.dotkernel.org/dotboost/">Dotboost</a>
+            <a href="https://docs.dotkernel.org/headless-documentation/">Architecture</a>
+            <a href="https://www.dotkernel.com/dotkernel-packages-oss-lifecycle/">Packages Lifecycle</a>
+            <a href="https://docs.dotkernel.org/development/">WSL2 Dev Stack</a>
+        </div>
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">More</div>
+            <a href="https://www.dotkernel.com/">Categories</a>
+            <a href="https://www.dotkernel.com/blog/">Blog</a>
+            <a href="https://github.com/orgs/dotkernel/discussions">Discussion</a>
+            <a href="https://www.dotkernel.com/about/">About</a>
+            <a href="https://www.dotkernel.com/contact/">Contact us</a>
+        </div>
+        <div class="dk-home-footer__col">
+            <div class="dk-home-footer__label">Follow</div>
+            <a href="https://github.com/dotkernel" target="_blank">GitHub</a>
+            <a href="https://www.dotkernel.com/feed/" target="_blank">Dotkernel RSS Feed</a>
+            <div class="dk-home-footer__note">Open-source tooling supported by JetBrains.</div>
+        </div>
+    </div>
+
+    <div class="dk-home-footer__bottom">
+        <img src="https://docs.dotkernel.org/img/dk_logo_2024_white.svg" alt="Dotkernel Logo" width="112" height="21" style="opacity:.75" />
+        <div class="dk-home-footer__tagline">Built with Mezzio, Laminas &amp; Doctrine - for PHP developers, by PHP developers. The Laminas logo is copyright of the Laminas Foundation.</div>
+        <div class="flex-grow-1"></div>
+        <div class="dk-home-footer__copyright">&#169; Copyright Dotkernel <span id="current-year"></span>. All rights reserved.</div>
+    </div>
+</footer>
+
+        <script>
+            let base_url = '../..',
+                project  = "packages",
+                siteName = 'dot-rbac-guard';
+        </script>
+        
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="Search Modal" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Search</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form role="form">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Search in dot-rbac-guard" id="mkdocs-search-query">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results"></div>
+            </div>
+        </div>
+    </div>
+</div>
+    </body>
+</html>

@@ -18,10 +18,21 @@ use Dot\Rbac\Guard\Provider\GuardsProviderPluginManager;
 
 class ConfigProvider
 {
+    /** The configuration key of the package. */
+    public const string CONFIG_KEY                     = 'dot_authorization';
+    public const string CONFIG_PROTECTION_POLICY       = 'protection_policy';
+    public const string CONFIG_GUARDS_PROVIDER_MANAGER = 'guards_provider_manager';
+    public const string CONFIG_GUARD_MANAGER           = 'guard_manager';
+    public const string CONFIG_GUARDS_PROVIDER         = 'guards_provider';
+    public const string CONFIG_MESSAGES_OPTIONS        = 'messages_options';
+
+    /**
+     * @return array<string, mixed>
+     */
     public function __invoke(): array
     {
         return [
-            'dependencies'      => [
+            'dependencies'   => [
                 'factories' => [
                     GuardPluginManager::class          => GuardPluginManagerFactory::class,
                     GuardsProviderPluginManager::class => GuardsProviderPluginManagerFactory::class,
@@ -30,12 +41,12 @@ class ConfigProvider
                     ForbiddenHandler::class            => ForbiddenHandlerFactory::class,
                 ],
             ],
-            'dot_authorization' => [
-                'protection_policy'       => GuardInterface::POLICY_ALLOW,
-                'guards_provider_manager' => [],
-                'guard_manager'           => [],
-                'guards_provider'         => [],
-                'messages_options'        => [],
+            self::CONFIG_KEY => [
+                self::CONFIG_PROTECTION_POLICY       => GuardInterface::POLICY_ALLOW,
+                self::CONFIG_GUARDS_PROVIDER_MANAGER => [],
+                self::CONFIG_GUARD_MANAGER           => [],
+                self::CONFIG_GUARDS_PROVIDER         => [],
+                self::CONFIG_MESSAGES_OPTIONS        => [],
             ],
         ];
     }
